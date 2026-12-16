@@ -1,0 +1,27 @@
+# 依赖
+node_modules/
+
+# 构建产物
+web/dist/
+dist/
+server/openiter
+server/__debug_bin*
+*.exe
+*.test
+*.out
+*.pid
+
+# 运行时数据与日志
+server/data/
+server/work/
+data/
+*.log
+
+# 临时/附件/工具缓存
+.openiter-attachments-*/
+.playwright-cli/
+.vscode/
+
+# 压缩包与临时脚本产物
+*.zip
+patch_fusion.py

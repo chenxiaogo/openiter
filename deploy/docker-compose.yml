@@ -1,0 +1,28 @@
+# ============================================================
+# OpenIter 离线部署 docker-compose（目标机使用）
+# 镜像由 start.sh 从随包 docker save 的 tar 离线加载，不联网拉取。
+# 数据落在宿主机 ${HOST_DATA_DIR}，与部署目录分离，升级覆盖不丢。
+# ============================================================
+
+services:
+  openiter:
+    image: ${IMAGE_NAME:-openiter}:${OPENITER_IMAGE_TAG:-latest}
+    container_name: openiter
+    restart: unless-stopped
+    # 应用的 OPENITER_* 配置全部来自 .env（容器内固定读取环境变量，没有配置文件）
+    env_file:
+      - .env
+    ports:
+      # 容器内固定监听 8086（见 Dockerfile 的 OPENITER_ADDR）
+      - "${OPENITER_HTTP_PORT:-18086}:8086"
+    volumes:
+      # state.json 与插件运行目录（OPENITER_STATE=/data/state.json）
+      - ${HOST_DATA_DIR:-/data/openiter}:/data
+      # 时区使用宿主机
+      - /etc/localtime:/etc/localtime:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8086/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 15s

@@ -1,0 +1,15 @@
+# 构建上下文瘦身：镜像里只保留源码与前端构建所需文件
+web/node_modules
+web/dist
+server/data
+server/work
+server/logs
+server/openiter
+server/__debug_bin*
+data
+dist
+scripts
+.playwright-cli
+.codebuddy
+*.png
+*.log

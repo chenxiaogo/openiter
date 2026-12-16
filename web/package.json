@@ -1,0 +1,22 @@
+{
+  "name": "openiter-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenIter 前端（Vite 开发服务器 + 原生 JS 页面，构建产物由 Go 托管）",
+  "scripts": {
+    "dev": "vite --config vite.config.mjs",
+    "build": "vite build --config vite.config.mjs",
+    "preview": "vite preview --config vite.config.mjs",
+    "server": "bash ../scripts/start-local.sh",
+    "mock": "cd ../server && go run ./cmd/mock-adapter",
+    "check": "node --check app.js"
+  },
+  "devDependencies": {
+    "vite": "^7.3.1"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  }
+}
