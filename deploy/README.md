@@ -144,6 +144,12 @@ make package NOTE=迁移前        # -> packages/openiter-bundle-<时间>.tar.gz
 
 ## 打包（仓库侧）
 
+首次从仓库打包时，复制 `deploy/.env.example` 为 `deploy/.env`，填写管理员密码、对外访问地址和回调签名密钥。已有 `deploy/.env` 时可直接编辑。打包会将 `deploy/.env` 写入离线包，请按部署配置文件保管离线包。
+
+```bash
+cp -n deploy/.env.example deploy/.env
+```
+
 ```bash
 ./deploy/package.sh                 # tag=latest
 ./deploy/package.sh v1.0.0          # 指定 tag

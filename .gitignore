@@ -11,6 +11,11 @@ server/__debug_bin*
 *.out
 *.pid
 
+# 本地环境配置
+.env
+.env.*
+!.env.example
+
 # 运行时数据与日志
 server/data/
 server/work/
